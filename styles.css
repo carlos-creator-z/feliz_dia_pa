@@ -1,0 +1,432 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@200;300;400;600;700&display=swap');
+
+/* ─────────────────────────────────────────────
+   TOKENS DE DISEÑO
+───────────────────────────────────────────── */
+:root {
+  --color-void:          #000000;
+  --color-bone:          #ffffff;
+  --color-ash:           #bdbdbd;
+  --color-smoke:         #9a9a9a;
+  --color-plum-voltage:  #8052ff;
+  --color-amber-spark:   #ffb829;
+  --color-lichen:        #15846e;
+  --font-main:           'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --radius:              24px;
+}
+
+/* ─────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   CANVAS LAYERS
+───────────────────────────────────────────── */
+#particle-canvas,
+#confetti-canvas,
+#burst-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#particle-canvas { z-index: 0; }
+#confetti-canvas { z-index: 2; }
+#burst-canvas    { z-index: 10; }
+
+/* ─────────────────────────────────────────────
+   ESTRELLAS FLOTANTES
+───────────────────────────────────────────── */
+.floating-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  opacity: 0;
+  animation: float-star var(--dur) ease-in-out infinite var(--delay);
+}
+
+@keyframes float-star {
+  0%   { opacity: 0; transform: translateY(0px) rotate(0deg); }
+  20%  { opacity: 1; }
+  80%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-90px) rotate(200deg); }
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT PRINCIPAL
+───────────────────────────────────────────── */
+.page {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+}
+
+/* ─────────────────────────────────────────────
+   EYEBROW
+───────────────────────────────────────────── */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-plum-voltage);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.3s;
+}
+
+/* ─────────────────────────────────────────────
+   HERO TITLE
+───────────────────────────────────────────── */
+.hero-title {
+  text-align: center;
+  line-height: 0.9;
+}
+
+.hero-title .line {
+  display: block;
+  font-size: clamp(52px, 10vw, 95px);
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  color: var(--color-bone);
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.line-1 { animation: fadeUp 1s ease forwards 0.5s; }
+.line-2 { animation: fadeUp 1s ease forwards 0.75s; }
+
+.line-3 {
+  font-size: clamp(38px, 7vw, 72px) !important;
+  color: var(--color-plum-voltage) !important;
+  animation: fadeUp 1s ease forwards 1s;
+}
+
+/* Efecto de escritura en la palabra PADRE */
+.line-3 .typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 1.8s steps(5, end) forwards 1.3s;
+}
+
+@keyframes typing {
+  to { width: 100%; }
+}
+
+/* ─────────────────────────────────────────────
+   FOTO
+───────────────────────────────────────────── */
+.photo-frame {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards 1.8s;
+}
+
+/* Aro exterior lento */
+.photo-orbit-outer {
+  position: absolute;
+  inset: -48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 184, 41, 0.2);
+  animation: orbit-spin 22s linear infinite reverse;
+}
+
+.photo-orbit-outer::before,
+.photo-orbit-outer::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-amber-spark);
+  font-size: 10px;
+}
+.photo-orbit-outer::before { top: -8px; }
+.photo-orbit-outer::after  { bottom: -8px; }
+
+/* Aro interior rápido */
+.photo-orbit-inner {
+  position: absolute;
+  inset: -22px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 82, 255, 0.4);
+  animation: orbit-spin 10s linear infinite;
+}
+
+.photo-orbit-inner::before,
+.photo-orbit-inner::after {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--color-plum-voltage);
+  font-size: 13px;
+}
+.photo-orbit-inner::before { top: -10px; }
+.photo-orbit-inner::after  { bottom: -10px; }
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Brillo pulsante detrás de la foto */
+.photo-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(128, 82, 255, 0.3) 0%,
+    rgba(255, 184, 41, 0.1) 50%,
+    transparent 70%
+  );
+  z-index: 1;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.1); }
+}
+
+.photo-img {
+  width: 260px;
+  height: 340px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─────────────────────────────────────────────
+   MENSAJE
+───────────────────────────────────────────── */
+.message-card {
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeUp 1.2s ease forwards 2.4s;
+}
+
+/* Borde animado con gradiente deslizante */
+.message-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(128, 82, 255, 0.55),
+    transparent,
+    rgba(255, 184, 41, 0.35),
+    transparent
+  );
+  background-size: 300% 100%;
+  animation: border-slide 4s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+@keyframes border-slide {
+  0%   { background-position: 0%   0%; }
+  100% { background-position: 300% 0%; }
+}
+
+.message-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-plum-voltage);
+  margin-bottom: 16px;
+}
+
+.message-text {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.75;
+  letter-spacing: 0.025em;
+  color: var(--color-bone);
+}
+
+.message-text em {
+  font-style: normal;
+  color: var(--color-amber-spark);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────
+   FIRMA
+───────────────────────────────────────────── */
+.signature {
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 3.2s;
+}
+
+.signature-line {
+  width: 60px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 auto 16px;
+}
+
+.signature-text {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--color-smoke);
+  text-transform: uppercase;
+}
+
+.signature-heart {
+  display: inline-block;
+  color: var(--color-plum-voltage);
+  font-size: 22px;
+  animation: heartbeat 1.3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.35); }
+  60%       { transform: scale(1.12); }
+}
+
+/* ─────────────────────────────────────────────
+   UTILIDAD: FADE UP
+───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────────
+   BOTÓN FLOTANTE DE MÚSICA
+───────────────────────────────────────────── */
+.music-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 20;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-plum-voltage);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  background: #9370ff;
+}
+
+.music-btn.paused {
+  background: rgba(128, 82, 255, 0.25);
+}
+
+.music-icon {
+  font-size: 22px;
+  color: var(--color-bone);
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.2s;
+  animation: spin-note 3s linear infinite;
+}
+
+.music-btn.paused .music-icon {
+  animation: none;
+}
+
+@keyframes spin-note {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50%       { transform: rotate(8deg)  scale(1.15); }
+}
+
+/* Aros de sonido pulsantes */
+.music-rings {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 82, 255, 0.5);
+  animation: ring-pulse 2s ease-out infinite;
+}
+
+.ring-1 { animation-delay: 0s; }
+.ring-2 { animation-delay: 0.6s; }
+.ring-3 { animation-delay: 1.2s; }
+
+.music-btn.paused .ring {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ring-pulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page { gap: 36px; padding: 40px 18px 80px; }
+  .photo-img { width: 200px; height: 265px; }
+  .message-card { padding: 24px; }
+  .message-text { font-size: 16px; }
+}

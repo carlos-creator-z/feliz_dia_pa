@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Día del Padre 💜</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Canvas de partículas de fondo -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Canvas de confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Canvas de explosiones al click -->
+  <canvas id="burst-canvas"></canvas>
+
+  <!-- Estrellas flotantes decorativas -->
+  <div class="floating-stars" id="stars-container"></div>
+
+  <!-- Audio de fondo -->
+  <audio id="bg-music" src="feliz.mp3" loop preload="auto"></audio>
+
+  <!-- Botón flotante de música -->
+  <button class="music-btn" id="music-btn" aria-label="Reproducir música">
+    <span class="music-icon" id="music-icon">♪</span>
+    <span class="music-rings">
+      <span class="ring ring-1"></span>
+      <span class="ring ring-2"></span>
+      <span class="ring ring-3"></span>
+    </span>
+  </button>
+
+  <div class="page">
+
+    <!-- Eyebrow -->
+    <p class="eyebrow">✦ Para el mejor papá ✦</p>
+
+    <!-- Título hero -->
+    <h1 class="hero-title" aria-label="Feliz Día del Padre">
+      <span class="line line-1">FELIZ</span>
+      <span class="line line-2">DÍA DEL</span>
+      <span class="line line-3"><span class="typing">PADRE</span></span>
+    </h1>
+
+    <!-- Foto con aros orbitales -->
+    <div class="photo-frame">
+      <div class="photo-orbit-outer"></div>
+      <div class="photo-orbit-inner"></div>
+      <div class="photo-glow"></div>
+      <img
+        class="photo-img"
+        src="pa.jpeg"
+        alt="Papá"
+      />
+    </div>
+
+    <!-- Mensaje personal -->
+    <div class="message-card">
+      <p class="message-label">— Con todo el amor del mundo —</p>
+      <p class="message-text">
+        Aunque yo no sea detallista ni muy abierto,
+        <em>yo te quiero y te aprecio mucho, papi</em> —
+        que no se te olvide. Eres una gran persona
+        con muchas cualidades que <em>respeto mucho</em>. siempre has estado hay para mi.
+        <em>te quiero demasiado mi viejo❤️❤️❤️</em>
+      </p>
+    </div>
+
+    <!-- Firma -->
+    <div class="signature">
+      <div class="signature-line"></div>
+      <p class="signature-text">Con amor &nbsp;<span class="signature-heart">♥</span></p>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
